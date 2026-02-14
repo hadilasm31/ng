@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos - Ngozistes du Royaume</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .loader-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 200px;
+        }
+        .loader {
+            border: 5px solid var(--light-color);
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .team-member .member-image {
+            height: 250px;
+            overflow: hidden;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+        .team-member .member-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <img src="images/logo/logo.png" alt="Logo Ngozistes du Royaume">
+                <span><span class="logo-ngozistes">Ngozistes</span> <span class="logo-royaume">du Royaume</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="apropos.html" class="active">À propos</a></li>
+                <li><a href="activites.html">Activités</a></li>
+                <li><a href="evenements.html">Événements</a></li>
+                <li><a href="adhesion.html" class="btn-adhesion">Adhérer</a></li>
+                <li><a href="login.html" class="btn-login" id="login-link"><i class="fas fa-user"></i> Connexion</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>À propos de nous</h1>
+            <p>Découvrez l'histoire des Ngozistes du Royaume, nos valeurs et l'équipe qui fait vivre le collectif</p>
+        </div>
+    </section>
+
+    <!-- Histoire détaillée -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <h2>Notre histoire</h2>
+                    <div id="history-content">
+                        <div class="loader-container">
+                            <div class="loader"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="images/about/history.jpg" alt="Notre histoire" id="history-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline détaillée -->
+    <section class="timeline-detailed">
+        <div class="container">
+            <h2>Notre évolution</h2>
+            <div class="timeline-items" id="detailed-timeline">
+                <div class="loader-container">
+                    <div class="loader"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nos valeurs -->
+    <section class="values-section">
+        <div class="container">
+            <h2>Nos valeurs</h2>
+            <div class="values-grid" id="values-container">
+                <div class="loader-container">
+                    <div class="loader"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organisation -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="images/about/organization.jpg" alt="Notre organisation" id="organization-image">
+                </div>
+                <div class="about-content">
+                    <h2>Notre organisation</h2>
+                    <div id="organization-content">
+                        <div class="loader-container">
+                            <div class="loader"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Équipe -->
+    <section class="team-section">
+        <div class="container">
+            <h2>L'équipe de coordination</h2>
+            <div class="team-grid" id="team-container">
+                <div class="loader-container">
+                    <div class="loader"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h3><span class="footer-ngozistes">Ngozistes</span> <span class="footer-royaume">du Royaume</span></h3>
+                    <p>Ensemble, construisons un avenir meilleur</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:ngozisteduroyaume@gmail.com" style="color: white; text-decoration: none;">ngozisteduroyaume@gmail.com</a></p>
+                    <p><i class="fas fa-phone"></i> 01 23 45 67 89</p>
+                </div>
+                <div class="footer-social">
+                    <h4>Suivez-nous</h4>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/share/17vqMhXRjk/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.tiktok.com/@ngozisteduroyaume?_r=1&_t=ZN-93tws3CbylC" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Ngozistes du Royaume. Tous droits réservés.</p>
+                <a href="#">Mentions légales</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            await checkAuth();
+            await loadAboutContent();
+            await loadTeam();
+        });
+
+        async function checkAuth() {
+            try {
+                const result = await API.checkAuth();
+                const loginLink = document.getElementById('login-link');
+                
+                if (result.logged_in) {
+                    loginLink.innerHTML = `<i class="fas fa-user"></i> ${result.user.name}`;
+                    loginLink.href = result.user.role === 'admin' ? 'dashboard/admin.html' : 'dashboard/membre.html';
+                }
+            } catch (error) {
+                console.error('Erreur auth:', error);
+            }
+        }
+
+        async function loadAboutContent() {
+            try {
+                const content = await API.getContent('about');
+                
+                // Histoire
+                const historyEl = document.getElementById('history-content');
+                if (content.history) {
+                    historyEl.innerHTML = `<p>${content.history.content}</p>`;
+                } else {
+                    historyEl.innerHTML = '<p>Les Ngozistes du Royaume sont nés de la volonté de créer une communauté solidaire...</p>';
+                }
+                
+                // Organisation
+                const orgEl = document.getElementById('organization-content');
+                if (content.organization) {
+                    orgEl.innerHTML = `<p>${content.organization.content}</p>`;
+                } else {
+                    orgEl.innerHTML = '<p>Notre organisation est structurée autour d\'un bureau exécutif...</p>';
+                }
+                
+            } catch (error) {
+                console.error('Erreur chargement contenu:', error);
+            }
+        }
+
+        async function loadTeam() {
+            const container = document.getElementById('team-container');
+            
+            try {
+                // Récupérer les admins et membres actifs
+                const members = await API.getActiveMembers();
+                
+                if (members.length === 0) {
+                    // Équipe par défaut
+                    const defaultTeam = [
+                        { nom: 'Jean', prenom: 'Dupont', role: 'Président', avatar: null },
+                        { nom: 'Marie', prenom: 'Martin', role: 'Secrétaire', avatar: null },
+                        { nom: 'Pierre', prenom: 'Durand', role: 'Trésorier', avatar: null }
+                    ];
+                    
+                    container.innerHTML = defaultTeam.map(member => `
+                        <div class="team-member">
+                            <div class="member-image">
+                                <img src="images/team/default-avatar.png" alt="${member.prenom} ${member.nom}">
+                            </div>
+                            <div class="member-info">
+                                <h3>${member.prenom} ${member.nom}</h3>
+                                <p class="member-role">${member.role}</p>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    container.innerHTML = members.map(member => `
+                        <div class="team-member">
+                            <div class="member-image">
+                                <img src="${member.avatar ? 'uploads/avatars/' + member.avatar : 'images/team/default-avatar.png'}" alt="${member.prenom} ${member.nom}">
+                            </div>
+                            <div class="member-info">
+                                <h3>${member.prenom} ${member.nom}</h3>
+                                <p class="member-role">${member.role === 'admin' ? 'Administrateur' : 'Membre actif'}</p>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+                
+            } catch (error) {
+                console.error('Erreur chargement équipe:', error);
+                container.innerHTML = '<p class="error">Erreur de chargement de l\'équipe</p>';
+            }
+        }
+    </script>
+</body>
+</html>

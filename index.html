@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ngozistes du Royaume - Accueil</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        /* Styles pour le loader */
+        .loader-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 200px;
+        }
+        .loader {
+            border: 5px solid var(--light-color);
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <img src="images/logo/logo.png" alt="Logo Ngozistes du Royaume">
+                <span><span class="logo-ngozistes">Ngozistes</span> <span class="logo-royaume">du Royaume</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Accueil</a></li>
+                <li><a href="apropos.html">À propos</a></li>
+                <li><a href="activites.html">Activités</a></li>
+                <li><a href="evenements.html">Événements</a></li>
+                <li><a href="adhesion.html" class="btn-adhesion">Adhérer</a></li>
+                <li><a href="login.html" class="btn-login" id="login-link"><i class="fas fa-user"></i> Connexion</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1><span class="hero-ngozistes">Ngozistes</span> <span class="hero-royaume">du Royaume</span></h1>
+            <p class="slogan" id="hero-slogan">Solidarité-Unité-Entraide - Le K6K est Esprit</p>
+            <div class="hero-buttons">
+                <a href="adhesion.html" class="btn-primary">Adhérer</a>
+                <a href="activites.html" class="btn-secondary">Voir nos activités</a>
+            </div>
+        </div>
+        <div class="hero-video">
+            <video autoplay muted loop playsinline poster="images/hero/hero-poster.jpg">
+                <source src="images/hero/hero-video.mp4" type="video/mp4">
+                <source src="images/hero/hero-video.webm" type="video/webm">
+                <img src="images/hero/hero-fallback.jpg" alt="Ngozistes du Royaume" class="video-fallback">
+            </video>
+            <button class="video-control" aria-label="Contrôle vidéo">
+                <i class="fas fa-pause"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Historique -->
+    <section class="historique">
+        <div class="container">
+            <h2>Notre Histoire</h2>
+            <div class="timeline" id="timeline-container">
+                <!-- Les éléments de la timeline seront chargés dynamiquement -->
+                <div class="loader-container">
+                    <div class="loader"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Missions & Objectifs -->
+    <section class="missions">
+        <div class="container">
+            <h2>Nos Missions</h2>
+            <div class="cards-grid" id="missions-container">
+                <!-- Les missions seront chargées dynamiquement -->
+                <div class="loader-container">
+                    <div class="loader"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Événements passés -->
+    <section class="events-past">
+        <div class="container">
+            <h2>Nos derniers événements</h2>
+            <div class="events-grid" id="past-events-container">
+                <!-- Les événements passés seront chargés dynamiquement -->
+                <div class="loader-container">
+                    <div class="loader"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galerie photos -->
+    <section class="gallery">
+        <div class="container">
+            <h2>Galerie photos</h2>
+            <div class="gallery-filter">
+                <button class="filter-btn active" data-filter="all">Tous</button>
+                <button class="filter-btn" data-filter="activities">Activités</button>
+                <button class="filter-btn" data-filter="events">Événements</button>
+                <button class="filter-btn" data-filter="general">Général</button>
+            </div>
+            <div class="gallery-grid" id="gallery-container">
+                <!-- Les photos de la galerie seront chargées dynamiquement -->
+                <div class="loader-container">
+                    <div class="loader"></div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="activites.html" class="btn-primary">Voir toutes les photos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prochains événements -->
+    <section class="upcoming-events">
+        <div class="container">
+            <h2>À venir</h2>
+            <div class="upcoming-grid" id="upcoming-events-container">
+                <!-- Les événements à venir seront chargés dynamiquement -->
+                <div class="loader-container">
+                    <div class="loader"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistiques -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid" id="stats-container">
+                <!-- Les statistiques seront chargées dynamiquement -->
+                <div class="loader-container">
+                    <div class="loader"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appel à l'adhésion -->
+    <section class="cta">
+        <div class="container">
+            <h2>Rejoignez l'aventure !</h2>
+            <p>Devenez acteur du changement et participez à nos actions</p>
+            <a href="adhesion.html" class="btn-cta">Rejoignez-nous</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h3><span class="footer-ngozistes">Ngozistes</span> <span class="footer-royaume">du Royaume</span></h3>
+                    <p>Ensemble, construisons un avenir meilleur</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:ngozisteduroyaume@gmail.com" style="color: white; text-decoration: none;">ngozisteduroyaume@gmail.com</a></p>
+                    <p><i class="fas fa-phone"></i> 01 23 45 67 89</p>
+                </div>
+                <div class="footer-social">
+                    <h4>Suivez-nous</h4>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/share/17vqMhXRjk/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.tiktok.com/@ngozisteduroyaume?_r=1&_t=ZN-93tws3CbylC" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Ngozistes du Royaume. Tous droits réservés.</p>
+                <a href="#">Mentions légales</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox pour la galerie -->
+    <div class="lightbox" id="lightbox">
+        <span class="close-lightbox">&times;</span>
+        <img class="lightbox-content" id="lightbox-img" src="">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Chargement dynamique des données
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Vérifier l'authentification
+            await checkAuth();
+            
+            // Charger le contenu
+            await loadHomeContent();
+            await loadMissions();
+            await loadPastEvents();
+            await loadUpcomingEvents();
+            await loadGallery();
+            await loadStats();
+        });
+
+        async function checkAuth() {
+            try {
+                const result = await API.checkAuth();
+                const loginLink = document.getElementById('login-link');
+                
+                if (result.logged_in) {
+                    loginLink.innerHTML = `<i class="fas fa-user"></i> ${result.user.name}`;
+                    loginLink.href = result.user.role === 'admin' ? 'dashboard/admin.html' : 'dashboard/membre.html';
+                }
+            } catch (error) {
+                console.error('Erreur auth:', error);
+            }
+        }
+
+        async function loadHomeContent() {
+            try {
+                const content = await API.getContent('home');
+                if (content.hero_slogan) {
+                    document.getElementById('hero-slogan').textContent = content.hero_slogan.content;
+                }
+            } catch (error) {
+                console.error('Erreur chargement contenu:', error);
+            }
+        }
+
+        async function loadMissions() {
+            const container = document.getElementById('missions-container');
+            
+            try {
+                const missions = [
+                    { icon: 'fas fa-hand-holding-heart', title: 'Solidarité', desc: 'Entraide et soutien entre membres' },
+                    { icon: 'fas fa-users', title: 'Unité', desc: 'Renforcer les liens communautaires' },
+                    { icon: 'fas fa-hands-helping', title: 'Entraide', desc: 'Partage de connaissances et d\'expériences' },
+                    { icon: 'fas fa-graduation-cap', title: 'Développement', desc: 'Promouvoir l\'éducation et la culture' }
+                ];
+                
+                container.innerHTML = missions.map(mission => `
+                    <div class="card">
+                        <i class="${mission.icon}"></i>
+                        <h3>${mission.title}</h3>
+                        <p>${mission.desc}</p>
+                    </div>
+                `).join('');
+                
+            } catch (error) {
+                container.innerHTML = '<p class="error">Erreur de chargement</p>';
+            }
+        }
+
+        async function loadPastEvents() {
+            const container = document.getElementById('past-events-container');
+            
+            try {
+                const events = await API.getPastEvents();
+                
+                if (events.length === 0) {
+                    container.innerHTML = '<p class="text-center">Aucun événement passé</p>';
+                    return;
+                }
+                
+                container.innerHTML = events.slice(0, 3).map(event => `
+                    <div class="event-card">
+                        <img src="${event.image ? 'uploads/events/' + event.image : 'images/default-event.jpg'}" alt="${event.title}">
+                        <div class="event-info">
+                            <h3>${event.title}</h3>
+                            <div class="event-date">
+                                <i class="fas fa-calendar"></i> ${formatDate(event.date)}
+                            </div>
+                            <p class="event-summary">${truncateText(event.description, 100)}</p>
+                            <a href="evenements.html?id=${event.id}" class="btn-more">Lire le compte-rendu</a>
+                        </div>
+                    </div>
+                `).join('');
+                
+            } catch (error) {
+                container.innerHTML = '<p class="error">Erreur de chargement</p>';
+            }
+        }
+
+        async function loadUpcomingEvents() {
+            const container = document.getElementById('upcoming-events-container');
+            
+            try {
+                const events = await API.getUpcomingEvents();
+                
+                if (events.length === 0) {
+                    container.innerHTML = '<p class="text-center">Aucun événement à venir</p>';
+                    return;
+                }
+                
+                container.innerHTML = events.slice(0, 3).map(event => `
+                    <div class="upcoming-item">
+                        <div class="event-date-badge">
+                            <span class="day">${new Date(event.date).getDate()}</span>
+                            <span class="month">${new Date(event.date).toLocaleString('fr', { month: 'short' })}</span>
+                        </div>
+                        <div class="event-details">
+                            <h3>${event.title}</h3>
+                            <p><i class="fas fa-map-marker-alt"></i> ${event.location}</p>
+                            <a href="evenements.html?id=${event.id}" class="btn-detail">Détails</a>
+                        </div>
+                    </div>
+                `).join('');
+                
+            } catch (error) {
+                container.innerHTML = '<p class="error">Erreur de chargement</p>';
+            }
+        }
+
+        async function loadGallery() {
+            const container = document.getElementById('gallery-container');
+            
+            try {
+                const photos = await API.getRecentPhotos(8);
+                
+                if (photos.length === 0) {
+                    container.innerHTML = '<p class="text-center">Aucune photo</p>';
+                    return;
+                }
+                
+                container.innerHTML = photos.map(photo => `
+                    <div class="gallery-item" data-category="${photo.category}">
+                        <img src="${photo.thumbnail ? 'uploads/gallery/' + photo.thumbnail : 'uploads/gallery/' + photo.image}" alt="${photo.title || 'Photo'}">
+                        <div class="gallery-overlay" onclick="openLightbox('uploads/gallery/${photo.image}', '${photo.description || ''}')">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                `).join('');
+                
+            } catch (error) {
+                container.innerHTML = '<p class="error">Erreur de chargement</p>';
+            }
+        }
+
+        async function loadStats() {
+            const container = document.getElementById('stats-container');
+            
+            try {
+                const stats = await API.getStats();
+                
+                container.innerHTML = `
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="${stats.members || 0}">0</span>
+                        <span class="stat-label">Membres actifs</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="${stats.events || 0}">0</span>
+                        <span class="stat-label">Événements</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="${stats.years || 1}">0</span>
+                        <span class="stat-label">Années d'existence</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="${stats.cities || 1}">0</span>
+                        <span class="stat-label">Villes</span>
+                    </div>
+                `;
+                
+                // Animer les compteurs
+                animateStats();
+                
+            } catch (error) {
+                container.innerHTML = '<p class="error">Erreur de chargement</p>';
+            }
+        }
+
+        function formatDate(dateString) {
+            const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
+            return new Date(dateString).toLocaleDateString('fr-FR', options);
+        }
+
+        function truncateText(text, length) {
+            if (text.length <= length) return text;
+            return text.substr(0, length) + '...';
+        }
+
+        function animateStats() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-target'));
+                let current = 0;
+                const increment = target / 50;
+                
+                const updateCount = () => {
+                    if (current < target) {
+                        current += increment;
+                        stat.textContent = Math.ceil(current);
+                        requestAnimationFrame(updateCount);
+                    } else {
+                        stat.textContent = target;
+                    }
+                };
+                
+                updateCount();
+            });
+        }
+
+        // Lightbox functions
+        window.openLightbox = function(src, caption) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            const captionEl = document.getElementById('lightbox-caption');
+            
+            img.src = src;
+            captionEl.textContent = caption;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+
+        // Fermer lightbox
+        document.querySelector('.close-lightbox').addEventListener('click', function() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Filtre galerie
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.dataset.filter;
+                const items = document.querySelectorAll('.gallery-item');
+                
+                items.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

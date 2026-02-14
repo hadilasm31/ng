@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Événements - Ngozistes du Royaume</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .loader-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 200px;
+        }
+        .loader {
+            border: 5px solid var(--light-color);
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .registration-success {
+            background: var(--success-color);
+            color: white;
+            padding: 10px;
+            border-radius: var(--border-radius);
+            margin-top: 10px;
+            display: none;
+        }
+        .registration-success.show {
+            display: block;
+        }
+        .event-full {
+            background: var(--danger-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.9rem;
+        }
+        .event-status {
+            margin-top: 10px;
+        }
+        .btn-register:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <img src="images/logo/logo.png" alt="Logo Ngozistes du Royaume">
+                <span><span class="logo-ngozistes">Ngozistes</span> <span class="logo-royaume">du Royaume</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="apropos.html">À propos</a></li>
+                <li><a href="activites.html">Activités</a></li>
+                <li><a href="evenements.html" class="active">Événements</a></li>
+                <li><a href="adhesion.html" class="btn-adhesion">Adhérer</a></li>
+                <li><a href="login.html" class="btn-login" id="login-link"><i class="fas fa-user"></i> Connexion</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Nos événements</h1>
+            <p>Découvrez tous les événements des Ngozistes du Royaume</p>
+        </div>
+    </section>
+
+    <!-- Onglets événements -->
+    <section class="events-section">
+        <div class="container">
+            <div class="events-tabs">
+                <button class="tab-btn active" onclick="showEvents('upcoming')">À venir</button>
+                <button class="tab-btn" onclick="showEvents('past')">Passés</button>
+                <button class="tab-btn" onclick="showEvents('all')">Tous</button>
+            </div>
+
+            <!-- Événements à venir -->
+            <div id="upcoming-events" class="events-grid" style="display: grid;">
+                <div class="loader-container">
+                    <div class="loader"></div>
+                </div>
+            </div>
+
+            <!-- Événements passés -->
+            <div id="past-events" class="events-grid" style="display: none;">
+                <div class="loader-container">
+                    <div class="loader"></div>
+                </div>
+            </div>
+
+            <!-- Calendrier des événements -->
+            <div class="calendar-section">
+                <h2 class="section-title">Calendrier des événements</h2>
+                <div class="calendar-header">
+                    <span class="calendar-month" id="current-month"></span>
+                    <div class="calendar-nav">
+                        <button onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                        <button onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                <div class="calendar-grid" id="calendar-grid">
+                    <!-- Le calendrier sera généré dynamiquement -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal événement -->
+    <div id="eventModal" class="event-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeEventModal()">&times;</span>
+            <img src="" alt="Événement" class="modal-image" id="modalImage">
+            <h2 class="modal-title" id="modalTitle"></h2>
+            
+            <div class="modal-info" id="modalInfo">
+                <!-- Les infos du modal seront chargées dynamiquement -->
+            </div>
+
+            <div class="modal-description" id="modalDescription">
+                <!-- La description du modal sera chargée dynamiquement -->
+            </div>
+
+            <!-- Formulaire d'inscription (visible si connecté) -->
+            <div class="registration-form" id="registrationForm">
+                <h3>Inscription à l'événement</h3>
+                <div id="registrationStatus"></div>
+                <form id="event-registration-form" onsubmit="registerToEvent(event)">
+                    <div class="form-group">
+                        <label for="guests">Nombre d'accompagnants</label>
+                        <select id="guests" name="guests">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message (optionnel)</label>
+                        <textarea id="message" rows="3" placeholder="Un message pour les organisateurs..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-register" id="registerBtn">Confirmer ma présence</button>
+                </form>
+                <div class="registration-success" id="registrationSuccess">
+                    Inscription confirmée ! Vous recevrez un email de confirmation.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h3><span class="footer-ngozistes">Ngozistes</span> <span class="footer-royaume">du Royaume</span></h3>
+                    <p>Ensemble, construisons un avenir meilleur</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:ngozisteduroyaume@gmail.com" style="color: white; text-decoration: none;">ngozisteduroyaume@gmail.com</a></p>
+                    <p><i class="fas fa-phone"></i> 01 23 45 67 89</p>
+                </div>
+                <div class="footer-social">
+                    <h4>Suivez-nous</h4>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/share/17vqMhXRjk/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.tiktok.com/@ngozisteduroyaume?_r=1&_t=ZN-93tws3CbylC" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Ngozistes du Royaume. Tous droits réservés.</p>
+                <a href="#">Mentions légales</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        let currentEventId = null;
+        let currentMonth = new Date();
+        let userLoggedIn = false;
+        
+        document.addEventListener('DOMContentLoaded', async function() {
+            await checkAuth();
+            await loadEvents('upcoming', 'upcoming-events');
+            updateCalendar();
+            
+            // Vérifier si un ID d'événement est dans l'URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const eventId = urlParams.get('id');
+            if (eventId) {
+                showEventDetails(eventId);
+            }
+        });
+
+        async function checkAuth() {
+            try {
+                const result = await API.checkAuth();
+                const loginLink = document.getElementById('login-link');
+                
+                userLoggedIn = result.logged_in;
+                
+                if (result.logged_in) {
+                    loginLink.innerHTML = `<i class="fas fa-user"></i> ${result.user.name}`;
+                    loginLink.href = result.user.role === 'admin' ? 'dashboard/admin.html' : 'dashboard/membre.html';
+                }
+            } catch (error) {
+                console.error('Erreur auth:', error);
+            }
+        }
+
+        window.showEvents = async function(type) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.getElementById('upcoming-events').style.display = 'none';
+            document.getElementById('past-events').style.display = 'none';
+            
+            const containerId = type === 'upcoming' ? 'upcoming-events' : 
+                               type === 'past' ? 'past-events' : 'upcoming-events';
+            
+            document.getElementById(containerId).style.display = 'grid';
+            await loadEvents(type, containerId);
+        };
+
+        async function loadEvents(type, containerId) {
+            const container = document.getElementById(containerId);
+            
+            try {
+                let events;
+                if (type === 'upcoming') {
+                    events = await API.getUpcomingEvents();
+                } else if (type === 'past') {
+                    events = await API.getPastEvents();
+                } else {
+                    events = await API.getAllEvents();
+                }
+                
+                if (events.length === 0) {
+                    container.innerHTML = '<p class="text-center">Aucun événement trouvé</p>';
+                    return;
+                }
+                
+                container.innerHTML = events.map(event => `
+                    <div class="event-card">
+                        <div class="event-image">
+                            <img src="${event.image ? 'uploads/events/' + event.image : 'images/default-event.jpg'}" alt="${event.title}">
+                            <span class="event-badge ${type === 'past' ? 'past' : ''}">${type === 'past' ? 'Passé' : 'À venir'}</span>
+                        </div>
+                        <div class="event-content">
+                            <div class="event-date">
+                                <i class="fas fa-calendar"></i> ${formatDateTime(event.date)}
+                            </div>
+                            <h3 class="event-title">${event.title}</h3>
+                            <div class="event-details">
+                                <div class="event-detail-item">
+                                    <i class="fas fa-map-marker-alt"></i> ${event.location}
+                                </div>
+                                <div class="event-detail-item">
+                                    <i class="fas fa-users"></i> ${event.current_participants || 0}/${event.max_participants || '∞'} participants
+                                </div>
+                            </div>
+                            <div class="event-footer">
+                                <span class="event-participants">
+                                    <i class="fas fa-user"></i> ${event.current_participants || 0} inscrits
+                                </span>
+                                <button class="btn-event" onclick="showEventDetails(${event.id})">Voir détails</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+            } catch (error) {
+                console.error('Erreur chargement événements:', error);
+                container.innerHTML = '<p class="error">Erreur de chargement</p>';
+            }
+        }
+
+        window.showEventDetails = async function(eventId) {
+            currentEventId = eventId;
+            
+            try {
+                const event = await API.getEvent(eventId);
+                
+                document.getElementById('modalTitle').textContent = event.title;
+                document.getElementById('modalImage').src = event.image ? 'uploads/events/' + event.image : 'images/default-event.jpg';
+                
+                document.getElementById('modalInfo').innerHTML = `
+                    <div class="modal-info-item">
+                        <i class="fas fa-calendar"></i>
+                        <div>
+                            <strong>Date</strong><br>
+                            ${formatDateTime(event.date)}
+                        </div>
+                    </div>
+                    <div class="modal-info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Lieu</strong><br>
+                            ${event.location}
+                        </div>
+                    </div>
+                    <div class="modal-info-item">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <strong>Participants</strong><br>
+                            ${event.current_participants || 0}/${event.max_participants || 'Illimité'}
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('modalDescription').innerHTML = `
+                    <h3>Description</h3>
+                    <p>${event.description.replace(/\n/g, '<br>')}</p>
+                `;
+                
+                // Gérer le formulaire d'inscription
+                const registrationForm = document.getElementById('registrationForm');
+                const registerBtn = document.getElementById('registerBtn');
+                
+                if (!userLoggedIn) {
+                    registrationForm.innerHTML = '<p class="text-center">Veuillez vous <a href="login.html">connecter</a> pour vous inscrire</p>';
+                } else if (new Date(event.date) < new Date()) {
+                    registrationForm.innerHTML = '<p class="text-center">Cet événement est passé</p>';
+                } else if (event.max_participants && event.current_participants >= event.max_participants) {
+                    registrationForm.innerHTML = '<p class="text-center event-full">Événement complet</p>';
+                } else {
+                    // Vérifier si déjà inscrit
+                    const registered = await API.checkRegistration(eventId);
+                    if (registered) {
+                        registrationForm.innerHTML = `
+                            <p class="text-center success">Vous êtes déjà inscrit à cet événement</p>
+                            <button class="btn-event" onclick="cancelRegistration(${eventId})">Annuler mon inscription</button>
+                        `;
+                    } else {
+                        document.getElementById('registrationForm').style.display = 'block';
+                    }
+                }
+                
+                document.getElementById('eventModal').classList.add('active');
+                document.body.style.overflow = 'hidden';
+                
+            } catch (error) {
+                console.error('Erreur chargement détails:', error);
+                alert('Erreur lors du chargement des détails');
+            }
+        };
+
+        window.closeEventModal = function() {
+            document.getElementById('eventModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        };
+
+        window.registerToEvent = async function(e) {
+            e.preventDefault();
+            
+            const guests = document.getElementById('guests').value;
+            const message = document.getElementById('message').value;
+            
+            try {
+                const result = await API.registerToEvent(currentEventId, { guests, message });
+                
+                if (result.success) {
+                    document.getElementById('registrationSuccess').classList.add('show');
+                    document.getElementById('event-registration-form').style.display = 'none';
+                    
+                    // Recharger les événements
+                    await loadEvents('upcoming', 'upcoming-events');
+                } else {
+                    alert(result.error || 'Erreur lors de l\'inscription');
+                }
+            } catch (error) {
+                console.error('Erreur inscription:', error);
+                alert('Erreur lors de l\'inscription');
+            }
+        };
+
+        window.cancelRegistration = async function(eventId) {
+            if (!confirm('Êtes-vous sûr de vouloir annuler votre inscription ?')) return;
+            
+            try {
+                const result = await API.cancelRegistration(eventId);
+                
+                if (result.success) {
+                    alert('Inscription annulée');
+                    closeEventModal();
+                    await loadEvents('upcoming', 'upcoming-events');
+                } else {
+                    alert(result.error || 'Erreur lors de l\'annulation');
+                }
+            } catch (error) {
+                console.error('Erreur annulation:', error);
+                alert('Erreur lors de l\'annulation');
+            }
+        };
+
+        async function updateCalendar() {
+            const monthNames = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+            document.getElementById('current-month').textContent = 
+                monthNames[currentMonth.getMonth()] + ' ' + currentMonth.getFullYear();
+            
+            try {
+                const events = await API.getCalendarEvents(
+                    currentMonth.getFullYear(),
+                    currentMonth.getMonth() + 1
+                );
+                
+                generateCalendar(events);
+            } catch (error) {
+                console.error('Erreur chargement calendrier:', error);
+            }
+        }
+
+        function generateCalendar(events) {
+            const firstDay = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), 1);
+            const lastDay = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 0);
+            
+            let html = '';
+            const days = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+            
+            days.forEach(day => {
+                html += `<div class="calendar-day-header">${day}</div>`;
+            });
+            
+            // Jours vides avant le premier jour
+            for (let i = 1; i < firstDay.getDay(); i++) {
+                html += '<div class="calendar-day"></div>';
+            }
+            
+            // Jours du mois
+            for (let d = 1; d <= lastDay.getDate(); d++) {
+                const dayEvents = events[d] || [];
+                const hasEvents = dayEvents.length > 0;
+                
+                html += `
+                    <div class="calendar-day ${hasEvents ? 'has-event' : ''}" 
+                         onclick="${hasEvents ? 'showDayEvents(' + d + ')' : ''}">
+                        ${d}
+                        ${hasEvents ? '<span class="event-dot"></span>'.repeat(Math.min(dayEvents.length, 3)) : ''}
+                    </div>
+                `;
+            }
+            
+            document.getElementById('calendar-grid').innerHTML = html;
+            window.calendarEvents = events;
+        }
+
+        window.showDayEvents = function(day) {
+            const events = window.calendarEvents[day] || [];
+            const list = events.map(e => `- ${e.title} à ${e.location}`).join('\n');
+            alert(`Événements du ${day}:\n${list}`);
+        };
+
+        window.changeMonth = function(delta) {
+            currentMonth.setMonth(currentMonth.getMonth() + delta);
+            updateCalendar();
+        };
+
+        function formatDateTime(dateString) {
+            const options = { 
+                day: '2-digit', 
+                month: '2-digit', 
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            return new Date(dateString).toLocaleDateString('fr-FR', options);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adhésion - Ngozistes du Royaume</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .adhesion-section {
+            padding: 120px 0 60px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        .adhesion-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .password-input-wrapper {
+            position: relative;
+        }
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+        .password-strength {
+            margin-top: 5px;
+        }
+        .strength-bar {
+            display: flex;
+            gap: 5px;
+            height: 5px;
+        }
+        .strength-segment {
+            flex: 1;
+            background: #ddd;
+            border-radius: 3px;
+        }
+        .strength-segment.active {
+            background: var(--danger-color);
+        }
+        .strength-segment.active.weak { background: #ff4444; }
+        .strength-segment.active.medium { background: #ffbb33; }
+        .strength-segment.active.strong { background: #00C851; }
+        .strength-segment.active.very-strong { background: #007E33; }
+        
+        .password-match-message {
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        .match-success { color: var(--success-color); }
+        .match-error { color: var(--danger-color); }
+        
+        .photo-preview-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .photo-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+            display: none;
+        }
+        .photo-preview.visible { display: block; }
+        
+        .file-input {
+            position: relative;
+            flex: 1;
+        }
+        .file-input input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        .file-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: var(--light-color);
+            border: 1px dashed #ddd;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+        }
+        
+        .lycee-technique-fields {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            display: none;
+        }
+        .lycee-technique-fields.visible { display: block; }
+        
+        .radio-group {
+            display: flex;
+            gap: 20px;
+        }
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-submit:hover { background: #45a049; }
+        .btn-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .status-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e3f2fd;
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            display: none;
+        }
+        .alert.error {
+            background: #ffebee;
+            color: var(--danger-color);
+            border: 1px solid #ffcdd2;
+        }
+        .alert.success {
+            background: #e8f5e9;
+            color: var(--success-color);
+            border: 1px solid #c8e6c9;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row { grid-template-columns: 1fr; }
+            .photo-preview-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <img src="images/logo/logo.png" alt="Logo Ngozistes du Royaume">
+                <span><span class="logo-ngozistes">Ngozistes</span> <span class="logo-royaume">du Royaume</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="apropos.html">À propos</a></li>
+                <li><a href="activites.html">Activités</a></li>
+                <li><a href="evenements.html">Événements</a></li>
+                <li><a href="adhesion.html" class="btn-adhesion active">Adhérer</a></li>
+                <li><a href="login.html" class="btn-login" id="login-link"><i class="fas fa-user"></i> Connexion</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Formulaire d'adhésion -->
+    <section class="adhesion-section">
+        <div class="adhesion-container">
+            <h1>Devenir membre</h1>
+            <p class="subtitle">Rejoignez les Ngozistes du Royaume et participez à nos actions</p>
+            
+            <div class="alert" id="alert-message"></div>
+            
+            <form id="adhesion-form" enctype="multipart/form-data">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nom">Nom *</label>
+                        <input type="text" id="nom" name="nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prenom">Prénom *</label>
+                        <input type="text" id="prenom" name="prenom" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telephone">Téléphone *</label>
+                    <input type="tel" id="telephone" name="telephone" required placeholder="0612345678">
+                </div>
+
+                <div class="form-group">
+                    <label for="ville">Ville de résidence *</label>
+                    <input type="text" id="ville" name="ville" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">Mot de passe *</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="password" name="password" required minlength="6">
+                            <button type="button" class="toggle-password" onclick="togglePassword('password')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength" id="passwordStrength">
+                            <div class="strength-bar">
+                                <div class="strength-segment" id="strength1"></div>
+                                <div class="strength-segment" id="strength2"></div>
+                                <div class="strength-segment" id="strength3"></div>
+                                <div class="strength-segment" id="strength4"></div>
+                            </div>
+                            <span class="strength-text" id="strengthText">Entrez un mot de passe</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm_password">Confirmer le mot de passe *</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="confirm_password" name="confirm_password" required minlength="6">
+                            <button type="button" class="toggle-password" onclick="togglePassword('confirm_password')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-match-message" id="passwordMatchMessage"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="motivation">Motivation *</label>
+                    <textarea id="motivation" name="motivation" rows="4" placeholder="Pourquoi souhaitez-vous nous rejoindre ?" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Photo de profil</label>
+                    <div class="photo-preview-container">
+                        <img src="" alt="Aperçu" class="photo-preview" id="photoPreview">
+                        <div class="file-input">
+                            <input type="file" id="photo" name="avatar" accept="image/*">
+                            <div class="file-label">
+                                <i class="fas fa-upload"></i>
+                                <span id="fileLabelText">Choisir une photo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question sur le lycée technique -->
+                <div class="form-group">
+                    <label>Déjà été dans un lycée technique ? *</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="lycee_oui" name="lycee_technique" value="oui">
+                            <label for="lycee_oui">Oui</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="lycee_non" name="lycee_technique" value="non" checked>
+                            <label for="lycee_non">Non</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Champs conditionnels pour le lycée technique -->
+                <div id="lyceeFields" class="lycee-technique-fields">
+                    <h3>Informations sur votre parcours technique</h3>
+                    
+                    <div class="form-group">
+                        <label for="nom_lycee">Nom du lycée technique</label>
+                        <input type="text" id="nom_lycee" name="nom_lycee" placeholder="Nom de votre établissement">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="filiere">Filière</label>
+                            <input type="text" id="filiere" name="filiere" placeholder="Ex: Électricité, Mécanique...">
+                        </div>
+                        <div class="form-group">
+                            <label for="annee_depart">Année de départ</label>
+                            <select id="annee_depart" name="annee_depart">
+                                <option value="">Année</option>
+                                <!-- Les années seront générées par JS -->
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="conditions" name="conditions" required>
+                        <label for="conditions">J'accepte les conditions d'adhésion *</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="newsletter" name="newsletter">
+                        <label for="newsletter">Je souhaite recevoir la newsletter</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit" id="submitBtn" disabled>
+                    <i class="fas fa-paper-plane"></i> Envoyer ma demande
+                </button>
+
+                <div class="status-info">
+                    <i class="fas fa-info-circle"></i>
+                    Votre demande sera examinée par un administrateur. Vous recevrez une confirmation par email.
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h3><span class="footer-ngozistes">Ngozistes</span> <span class="footer-royaume">du Royaume</span></h3>
+                    <p>Ensemble, construisons un avenir meilleur</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:ngozisteduroyaume@gmail.com">ngozisteduroyaume@gmail.com</a></p>
+                    <p><i class="fas fa-phone"></i> 01 23 45 67 89</p>
+                </div>
+                <div class="footer-social">
+                    <h4>Suivez-nous</h4>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/share/17vqMhXRjk/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.tiktok.com/@ngozisteduroyaume" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Ngozistes du Royaume. Tous droits réservés.</p>
+                <a href="#">Mentions légales</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            generateYears();
+            initFormValidation();
+            
+            // Gestion des champs lycée technique
+            document.getElementById('lycee_oui').addEventListener('change', toggleLyceeFields);
+            document.getElementById('lycee_non').addEventListener('change', toggleLyceeFields);
+            
+            // Validation en temps réel
+            document.getElementById('password').addEventListener('input', checkPasswordStrength);
+            document.getElementById('confirm_password').addEventListener('input', checkPasswordMatch);
+        });
+
+        async function checkAuth() {
+            try {
+                const result = await API.checkAuth();
+                const loginLink = document.getElementById('login-link');
+                
+                if (result.logged_in) {
+                    loginLink.innerHTML = `<i class="fas fa-user"></i> ${result.user.name}`;
+                    loginLink.href = result.user.role === 'admin' ? 'dashboard/admin.html' : 'dashboard/membre.html';
+                }
+            } catch (error) {
+                console.error('Erreur auth:', error);
+            }
+        }
+
+        function generateYears() {
+            const select = document.getElementById('annee_depart');
+            const currentYear = new Date().getFullYear();
+            
+            for (let year = currentYear; year >= 1980; year--) {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                select.appendChild(option);
+            }
+        }
+
+        function toggleLyceeFields() {
+            const fields = document.getElementById('lyceeFields');
+            const isChecked = document.getElementById('lycee_oui').checked;
+            
+            fields.classList.toggle('visible', isChecked);
+            
+            // Rendre les champs requis si nécessaire
+            document.getElementById('nom_lycee').required = isChecked;
+            document.getElementById('filiere').required = isChecked;
+            document.getElementById('annee_depart').required = isChecked;
+        }
+
+        // Gestion de la photo
+        document.getElementById('photo').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const preview = document.getElementById('photoPreview');
+            const label = document.getElementById('fileLabelText');
+            
+            if (file) {
+                if (!file.type.startsWith('image/')) {
+                    alert('Veuillez sélectionner une image');
+                    this.value = '';
+                    return;
+                }
+                
+                if (file.size > 2 * 1024 * 1024) {
+                    alert('L\'image ne doit pas dépasser 2MB');
+                    this.value = '';
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.classList.add('visible');
+                    label.textContent = file.name;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Validation mot de passe
+        function checkPasswordStrength() {
+            const password = document.getElementById('password').value;
+            const segments = document.querySelectorAll('.strength-segment');
+            const strengthText = document.getElementById('strengthText');
+            
+            // Critères
+            const hasLength = password.length >= 6;
+            const hasLongLength = password.length >= 8;
+            const hasLower = /[a-z]/.test(password);
+            const hasUpper = /[A-Z]/.test(password);
+            const hasNumber = /\d/.test(password);
+            const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+            
+            let score = 0;
+            if (hasLength) score++;
+            if (hasLongLength) score++;
+            if (hasLower && hasUpper) score++;
+            if (hasNumber) score++;
+            if (hasSpecial) score++;
+            
+            // Réinitialiser
+            segments.forEach(s => s.classList.remove('active', 'weak', 'medium', 'strong', 'very-strong'));
+            
+            if (password.length === 0) {
+                strengthText.textContent = 'Entrez un mot de passe';
+            } else {
+                for (let i = 0; i < Math.min(score, 4); i++) {
+                    segments[i].classList.add('active');
+                    
+                    if (score <= 2) {
+                        segments[i].classList.add('weak');
+                        strengthText.textContent = 'Faible';
+                    } else if (score === 3) {
+                        segments[i].classList.add('medium');
+                        strengthText.textContent = 'Moyen';
+                    } else if (score === 4) {
+                        segments[i].classList.add('strong');
+                        strengthText.textContent = 'Fort';
+                    } else if (score >= 5) {
+                        segments[i].classList.add('very-strong');
+                        strengthText.textContent = 'Très fort';
+                    }
+                }
+            }
+            
+            checkPasswordMatch();
+        }
+
+        function checkPasswordMatch() {
+            const password = document.getElementById('password').value;
+            const confirm = document.getElementById('confirm_password').value;
+            const message = document.getElementById('passwordMatchMessage');
+            
+            if (confirm.length === 0) {
+                message.innerHTML = '';
+            } else if (password === confirm) {
+                message.innerHTML = '<i class="fas fa-check-circle match-success"></i> <span class="match-success">Les mots de passe correspondent</span>';
+            } else {
+                message.innerHTML = '<i class="fas fa-exclamation-circle match-error"></i> <span class="match-error">Les mots de passe ne correspondent pas</span>';
+            }
+            
+            updateSubmitButton();
+        }
+
+        function updateSubmitButton() {
+            const password = document.getElementById('password').value;
+            const confirm = document.getElementById('confirm_password').value;
+            const conditions = document.getElementById('conditions').checked;
+            const submitBtn = document.getElementById('submitBtn');
+            
+            submitBtn.disabled = !(password.length >= 6 && password === confirm && conditions);
+        }
+
+        // Soumission du formulaire
+        document.getElementById('adhesion-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Afficher le loader
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
+            submitBtn.disabled = true;
+            
+            try {
+                const result = await API.registerMember(data);
+                
+                const alert = document.getElementById('alert-message');
+                
+                if (result.success) {
+                    alert.className = 'alert success';
+                    alert.innerHTML = '<i class="fas fa-check-circle"></i> ' + result.message;
+                    alert.style.display = 'block';
+                    
+                    // Réinitialiser le formulaire
+                    this.reset();
+                    document.getElementById('photoPreview').classList.remove('visible');
+                    document.getElementById('fileLabelText').textContent = 'Choisir une photo';
+                    document.getElementById('lyceeFields').classList.remove('visible');
+                    
+                    // Rediriger après 3 secondes
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 3000);
+                } else {
+                    alert.className = 'alert error';
+                    alert.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + (result.error || 'Erreur lors de l\'inscription');
+                    alert.style.display = 'block';
+                    
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                alert('Une erreur est survenue');
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        function togglePassword(fieldId) {
+            const input = document.getElementById(fieldId);
+            const icon = input.nextElementSibling.querySelector('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        document.getElementById('conditions').addEventListener('change', updateSubmitButton);
+    </script>
+</body>
+</html>

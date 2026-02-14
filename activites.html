@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activités - Ngozistes du Royaume</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .loader-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 200px;
+        }
+        .loader {
+            border: 5px solid var(--light-color);
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .report-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            margin-top: 10px;
+        }
+        .report-download:hover {
+            background: #1976D2;
+        }
+        .activity-meta {
+            display: flex;
+            gap: 15px;
+            margin: 10px 0;
+            color: var(--text-color);
+        }
+        .activity-meta i {
+            color: var(--primary-color);
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <img src="images/logo/logo.png" alt="Logo Ngozistes du Royaume">
+                <span><span class="logo-ngozistes">Ngozistes</span> <span class="logo-royaume">du Royaume</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="apropos.html">À propos</a></li>
+                <li><a href="activites.html" class="active">Activités</a></li>
+                <li><a href="evenements.html">Événements</a></li>
+                <li><a href="adhesion.html" class="btn-adhesion">Adhérer</a></li>
+                <li><a href="login.html" class="btn-login" id="login-link"><i class="fas fa-user"></i> Connexion</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Nos activités</h1>
+            <p>Découvrez toutes les actions des Ngozistes du Royaume et leurs comptes-rendus</p>
+        </div>
+    </section>
+
+    <!-- Filtres des activités -->
+    <section class="activities-section">
+        <div class="container">
+            <div class="activity-filters">
+                <button class="filter-btn active" data-filter="all">Toutes les activités</button>
+                <button class="filter-btn" data-filter="environnement">Environnement</button>
+                <button class="filter-btn" data-filter="social">Social</button>
+                <button class="filter-btn" data-filter="culture">Culture</button>
+                <button class="filter-btn" data-filter="education">Éducation</button>
+            </div>
+
+            <!-- Grille des activités -->
+            <div class="activities-grid" id="activities-container">
+                <div class="loader-container">
+                    <div class="loader"></div>
+                </div>
+            </div>
+
+            <!-- Comptes rendus détaillés -->
+            <h2 class="section-title">Comptes rendus détaillés</h2>
+            
+            <div class="activity-reports" id="reports-container">
+                <div class="loader-container">
+                    <div class="loader"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="close-lightbox">&times;</span>
+        <img class="lightbox-content" id="lightbox-img" src="">
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h3><span class="footer-ngozistes">Ngozistes</span> <span class="footer-royaume">du Royaume</span></h3>
+                    <p>Ensemble, construisons un avenir meilleur</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:ngozisteduroyaume@gmail.com" style="color: white; text-decoration: none;">ngozisteduroyaume@gmail.com</a></p>
+                    <p><i class="fas fa-phone"></i> 01 23 45 67 89</p>
+                </div>
+                <div class="footer-social">
+                    <h4>Suivez-nous</h4>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/share/17vqMhXRjk/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.tiktok.com/@ngozisteduroyaume?_r=1&_t=ZN-93tws3CbylC" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Ngozistes du Royaume. Tous droits réservés.</p>
+                <a href="#">Mentions légales</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        let currentFilter = 'all';
+        
+        document.addEventListener('DOMContentLoaded', async function() {
+            await checkAuth();
+            await loadActivities();
+            await loadReports();
+            
+            // Filtres
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentFilter = this.dataset.filter;
+                    filterActivities();
+                });
+            });
+        });
+
+        async function checkAuth() {
+            try {
+                const result = await API.checkAuth();
+                const loginLink = document.getElementById('login-link');
+                
+                if (result.logged_in) {
+                    loginLink.innerHTML = `<i class="fas fa-user"></i> ${result.user.name}`;
+                    loginLink.href = result.user.role === 'admin' ? 'dashboard/admin.html' : 'dashboard/membre.html';
+                }
+            } catch (error) {
+                console.error('Erreur auth:', error);
+            }
+        }
+
+        async function loadActivities() {
+            const container = document.getElementById('activities-container');
+            
+            try {
+                const activities = await API.getActivities();
+                
+                if (activities.length === 0) {
+                    container.innerHTML = '<p class="text-center">Aucune activité pour le moment</p>';
+                    return;
+                }
+                
+                window.allActivities = activities;
+                displayActivities(activities);
+                
+            } catch (error) {
+                console.error('Erreur chargement activités:', error);
+                container.innerHTML = '<p class="error">Erreur de chargement des activités</p>';
+            }
+        }
+
+        function displayActivities(activities) {
+            const container = document.getElementById('activities-container');
+            
+            container.innerHTML = activities.map(activity => `
+                <div class="activity-card" data-category="${activity.category}">
+                    <div class="activity-image">
+                        <img src="${activity.image ? 'uploads/activities/' + activity.image : 'images/default-activity.jpg'}" alt="${activity.title}">
+                        <span class="activity-category">${getCategoryLabel(activity.category)}</span>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-date">
+                            <i class="fas fa-calendar"></i> ${formatDate(activity.date)}
+                        </div>
+                        <h3 class="activity-title">${activity.title}</h3>
+                        <p class="activity-description">${truncateText(activity.description, 150)}</p>
+                        
+                        <div class="activity-meta">
+                            <span class="activity-meta-item">
+                                <i class="fas fa-users"></i> ${activity.participants_count || 0} participants
+                            </span>
+                        </div>
+                        
+                        ${activity.report ? `
+                            <a href="#" class="report-download" onclick="viewReport(${activity.id})">
+                                <i class="fas fa-file-pdf"></i> Voir le compte-rendu
+                            </a>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterActivities() {
+            if (currentFilter === 'all') {
+                displayActivities(window.allActivities);
+            } else {
+                const filtered = window.allActivities.filter(a => a.category === currentFilter);
+                displayActivities(filtered);
+            }
+        }
+
+        async function loadReports() {
+            const container = document.getElementById('reports-container');
+            
+            try {
+                const activities = await API.getActivitiesWithReports();
+                
+                if (activities.length === 0) {
+                    container.innerHTML = '<p class="text-center">Aucun compte-rendu disponible</p>';
+                    return;
+                }
+                
+                container.innerHTML = activities.slice(0, 3).map(activity => `
+                    <div class="report-card">
+                        <div class="report-header">
+                            <h3 class="report-title">${activity.title}</h3>
+                            <span class="report-date">${formatDate(activity.date)}</span>
+                        </div>
+                        <div class="report-content">
+                            <div class="report-text">
+                                <p>${truncateText(activity.report, 300)}</p>
+                                ${activity.report_file ? `
+                                    <a href="uploads/reports/${activity.report_file}" class="download-report" download>
+                                        <i class="fas fa-download"></i> Télécharger le rapport complet
+                                    </a>
+                                ` : ''}
+                            </div>
+                            <div class="report-gallery" id="report-gallery-${activity.id}">
+                                <!-- Photos de l'activité -->
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                // Charger les photos pour chaque rapport
+                activities.slice(0, 3).forEach(activity => {
+                    loadActivityPhotos(activity.id);
+                });
+                
+            } catch (error) {
+                console.error('Erreur chargement rapports:', error);
+                container.innerHTML = '<p class="error">Erreur de chargement des rapports</p>';
+            }
+        }
+
+        async function loadActivityPhotos(activityId) {
+            try {
+                const photos = await API.getActivityPhotos(activityId);
+                const gallery = document.getElementById(`report-gallery-${activityId}`);
+                
+                if (photos.length > 0) {
+                    gallery.innerHTML = photos.slice(0, 4).map(photo => `
+                        <img src="uploads/gallery/${photo.image}" alt="Photo activité" onclick="openLightbox('uploads/gallery/${photo.image}')">
+                    `).join('');
+                } else {
+                    gallery.innerHTML = '<p>Aucune photo</p>';
+                }
+            } catch (error) {
+                console.error('Erreur chargement photos:', error);
+            }
+        }
+
+        window.viewReport = function(activityId) {
+            window.location.href = `activites.html?id=${activityId}#report`;
+        };
+
+        window.openLightbox = function(src) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+
+        document.querySelector('.close-lightbox').addEventListener('click', function() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        function getCategoryLabel(category) {
+            const labels = {
+                'environnement': 'Environnement',
+                'social': 'Social',
+                'culture': 'Culture',
+                'education': 'Éducation'
+            };
+            return labels[category] || category;
+        }
+
+        function formatDate(dateString) {
+            const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
+            return new Date(dateString).toLocaleDateString('fr-FR', options);
+        }
+
+        function truncateText(text, length) {
+            if (!text) return '';
+            if (text.length <= length) return text;
+            return text.substr(0, length) + '...';
+        }
+    </script>
+</body>
+</html>
